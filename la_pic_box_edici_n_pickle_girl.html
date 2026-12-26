@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Picá Box · Edición Pickle Girl</title>
+  <!-- Metadatos PWA / Móvil -->
+  <meta name="theme-color" content="#D81B60" />
+  <meta name="description" content="Guía interactiva de Navidad para la Pickle Girl oficial." />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Bricolage Grotesque & Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bubblegum: '#FFD6E0',
+            bougainvillea: '#D81B60',
+            peach: '#FF9F80',
+            olive: '#6B7D3B',
+            ink: '#1F1216',
+            creamWhite: '#FFFFFF',
+            softBlush: '#FFF0F4'
+          },
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F7B8C8;
+      background-image: radial-gradient(#1F1216 0.75px, transparent 0.75px);
+      background-size: 20px 20px;
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+      color: #1F1216;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Estética Neotaberna Pop & Aperitivo */
+    .pop-card {
+      background: #FFFFFF;
+      border: 2.5px solid #1F1216;
+      box-shadow: 4px 4px 0 #1F1216;
+    }
+
+    .pop-card-sm {
+      border: 2.5px solid #1F1216;
+      box-shadow: 3px 3px 0 #1F1216;
+    }
+
+    .pop-btn {
+      border: 2.5px solid #1F1216;
+      box-shadow: 4px 4px 0 #1F1216;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .pop-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 #1F1216;
+    }
+
+    /* Pegatinas inclinadas */
+    .sticker-left { transform: rotate(-2.5deg); }
+    .sticker-right { transform: rotate(3deg); }
+
+    /* Animaciones */
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop {
+      animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(0.88) rotate(-2deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    .animate-modal {
+      animation: modalPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Ocultar scrollbar manteniendo el scroll */
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Borde de comanda */
+    .comanda-edge {
+      border-top: 2.5px dashed #1F1216;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center sm:p-6">
+  <!-- Contenedor responsive: 100% en móvil, marco de teléfono max-width 430px en escritorio -->
+  <div
+    class="w-full sm:max-w-[430px] min-h-screen sm:min-h-[840px] sm:max-h-[92vh] bg-bubblegum sm:rounded-[2.2rem] sm:border-[3px] sm:border-ink sm:shadow-[10px_10px_0_#1F1216] flex flex-col overflow-hidden relative"
+  >
+    <!-- Barra superior fija (visible fuera de la portada) -->
+    <header
+      id="top-header"
+      class="hidden sticky top-0 z-20 bg-bubblegum/95 backdrop-blur-sm px-3.5 pt-4 pb-3 border-b-[2.5px] border-ink"
+    >
+      <div class="flex items-center justify-between gap-2">
+        <button
+          onclick="goHome()"
+          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-creamWhite border-[2px] border-ink font-mono text-[10px] font-bold hover:bg-peach transition-colors shrink-0"
+          aria-label="Volver a la portada"
+        >
+          ← INICIO
+        </button>
+
+        <!-- Selector Pill: Ritual / Estantería / Maridaje -->
+        <div
+          class="inline-flex items-center bg-creamWhite border-[2.5px] border-ink rounded-full p-0.5 shadow-[2px_2px_0_#1F1216]"
+          role="tablist"
+          aria-label="Alternar vista"
+        >
+          <button
+            id="toggle-ritual"
+            onclick="switchMode('ritual')"
+            class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold uppercase tracking-tight transition-all"
+          >
+            Ritual
+          </button>
+          <button
+            id="toggle-shelf"
+            onclick="switchMode('shelf')"
+            class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold uppercase tracking-tight transition-all"
+          >
+            Estantería
+          </button>
+          <button
+            id="toggle-pairing"
+            onclick="switchMode('pairing')"
+            class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold uppercase tracking-tight transition-all"
+          >
+            Maridaje
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Área principal con scroll -->
+    <main id="app-content" class="flex-1 overflow-y-auto hide-scrollbar px-4 sm:px-5 py-5 flex flex-col"></main>
+
+    <!-- Comanda inferior de progreso (visible en modo Ritual) -->
+    <footer
+      id="comanda-footer"
+      class="hidden sticky bottom-0 z-20 bg-creamWhite comanda-edge px-4 py-3"
+    >
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-ink">
+          COMANDA #2026 · PICKLE GIRL VIP
+        </span>
+        <span
+          id="comanda-status"
+          class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-olive text-creamWhite border border-ink"
+        >
+          PASO 01/07
+        </span>
+      </div>
+      <div class="flex items-center justify-between relative">
+        <div class="absolute left-3 right-3 top-1/2 -translate-y-1/2 border-t-2 border-dashed border-ink/40 z-0"></div>
+        <div id="comanda-steps" class="w-full flex items-center justify-between relative z-10"></div>
+      </div>
+    </footer>
+
+    <!-- Pop-up Flotante Sorpresa Final: Camisa de Gilda -->
+    <div
+      id="outfitModal"
+      class="hidden fixed sm:absolute inset-0 z-50 bg-ink/60 backdrop-blur-[2px] flex items-center justify-center p-5"
+      onclick="handleModalBackdrop(event)"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="outfitModalTitle"
+    >
+      <div class="pop-card animate-modal rounded-[2rem] p-6 w-full max-w-[340px] bg-bubblegum text-center relative">
+        <!-- Botón cerrar -->
+        <button
+          onclick="closeOutfitModal()"
+          aria-label="Cerrar sorpresa"
+          class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-creamWhite border-[2.5px] border-ink shadow-[2px_2px_0_#1F1216] font-mono text-sm font-bold flex items-center justify-center hover:bg-peach transition-colors"
+        >
+          ✕
+        </button>
+
+        <!-- Sticker superior -->
+        <span class="sticker-left inline-block bg-bougainvillea text-creamWhite border-[2px] border-ink px-3 py-1 rounded-md font-mono text-[10px] font-bold uppercase shadow-[2px_2px_0_#1F1216] mb-3">
+          OUTFIT OFICIAL PICKLE GIRL
+        </span>
+
+        <!-- Ilustración SVG flat: Camisa blanca manga larga con estampado de gildas -->
+        <div class="bg-creamWhite border-[2.5px] border-ink rounded-2xl py-4 px-2 mb-4 shadow-[3px_3px_0_#1F1216]">
+          <svg viewBox="0 0 180 145" class="w-40 h-32 mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Manga izquierda -->
+            <path d="M52 28 L18 52 L14 108 L34 114 L46 66" fill="#FFFFFF" stroke="#1F1216" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Puño izquierdo -->
+            <path d="M14 104 L34 110 L32 118 L12 112 Z" fill="#FFD6E0" stroke="#1F1216" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- Manga derecha -->
+            <path d="M128 28 L162 52 L166 108 L146 114 L134 66" fill="#FFFFFF" stroke="#1F1216" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Puño derecho -->
+            <path d="M166 104 L146 110 L148 118 L168 112 Z" fill="#FFD6E0" stroke="#1F1216" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- Cuerpo camisa -->
+            <path d="M52 28 L72 16 H108 L128 28 L134 66 L132 128 H48 L46 66 L52 28 Z" fill="#FFFFFF" stroke="#1F1216" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Cuello -->
+            <path d="M72 16 L90 36 L108 16" fill="#FFF0F4" stroke="#1F1216" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M72 16 L66 30 L90 36 L114 30 L108 16" fill="#FFFFFF" stroke="#1F1216" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- Botonera central -->
+            <line x1="90" y1="36" x2="90" y2="128" stroke="#1F1216" stroke-width="1.8"/>
+            <circle cx="90" cy="48" r="2" fill="#1F1216"/>
+            <circle cx="90" cy="68" r="2" fill="#1F1216"/>
+            <circle cx="90" cy="88" r="2" fill="#1F1216"/>
+            <circle cx="90" cy="108" r="2" fill="#1F1216"/>
+            <!-- Estampado de Gildas -->
+            <g transform="translate(100,48) rotate(-25)">
+              <line x1="0" y1="14" x2="18" y2="0" stroke="#1F1216" stroke-width="1.5"/>
+              <circle cx="4" cy="11" r="3" fill="#6B7D3B" stroke="#1F1216" stroke-width="1"/>
+              <circle cx="10" cy="6" r="2.8" fill="#D81B60" stroke="#1F1216" stroke-width="1"/>
+              <circle cx="15" cy="2" r="2.5" fill="#FF9F80" stroke="#1F1216" stroke-width="1"/>
+            </g>
+            <g transform="translate(56,56) rotate(18)">
+              <line x1="0" y1="14" x2="18" y2="0" stroke="#1F1216" stroke-width="1.5"/>
+              <circle cx="4" cy="11" r="3" fill="#6B7D3B" stroke="#1F1216" stroke-width="1"/>
+              <circle cx="10" cy="6" r="2.8" fill="#FF9F80" stroke="#1F1216" stroke-width="1"/>
+              <circle cx="15" cy="2" r="2.5" fill="#6B7D3B" stroke="#1F1216" stroke-width="1"/>
+            </g>
+            <g transform="translate(104,92) rotate(12)">
+              <line x1="0" y1="14" x2="18" y2="0" stroke="#1F1216" stroke-width="1.5"/>
+              <circle cx="4" cy="11" r="3" fill="#6B7D3B" stroke="#1F1216" stroke-width="1"/>
+              <circle cx="10" cy="6" r="2.8" fill="#D81B60" stroke="#1F1216" stroke-width="1"/>
+              <circle cx="15" cy="2" r="2.5" fill="#FF9F80" stroke="#1F1216" stroke-width="1"/>
+            </g>
+            <g transform="translate(56,96) rotate(-18)">
+              <line x1="0" y1="14" x2="18" y2="0" stroke="#1F1216" stroke-width="1.5"/>
+              <circle cx="4" cy="11" r="3" fill="#FF9F80" stroke="#1F1216" stroke-width="1"/>
+              <circle cx="10" cy="6" r="2.8" fill="#6B7D3B" stroke="#1F1216" stroke-width="1"/>
+              <circle cx="15" cy="2" r="2.5" fill="#D81B60" stroke="#1F1216" stroke-width="1"/>
+            </g>
+            <path d="M116 74 L118 78 L122 80 L118 82 L116 86 L114 82 L110 80 L114 78 Z" fill="#FF9F80" stroke="#1F1216" stroke-width="1.2"/>
+            <path d="M64 80 L65.5 83 L69 84.5 L65.5 86 L64 89 L62.5 86 L59 84.5 L62.5 83 Z" fill="#D81B60" stroke="#1F1216" stroke-width="1"/>
+          </svg>
+        </div>
+
+        <h3 id="outfitModalTitle" class="font-display text-[21px] leading-tight font-extrabold text-ink mb-2">
+          ¡Sorpresa final desbloqueada!
+        </h3>
+        <p class="font-mono text-[12px] leading-relaxed text-ink font-bold mb-5">
+          “Y como toda Pickle Girl, que el momento se acompañe con el outfit”
+        </p>
+
+        <button
+          onclick="closeOutfitModal()"
+          class="pop-btn w-full py-3 px-4 rounded-2xl bg-olive text-creamWhite font-display text-[15px] font-extrabold uppercase tracking-wide"
+        >
+          ¡Me encanta, lo estreno ya! →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 7 productos reales de la caja con SVGs flat, stickers inclinados,
+     * narrativa personalizada y maridaje con Vermut Agustina.
+     */
+    const PRODUCTS = [
+      {
+        id: 1,
+        stepLabel: '01/07',
+        shortTitle: 'Vermut Agustina',
+        title: 'Botella de Vermut Agustina',
+        moment: 'El punto de partida',
+        sticker: 'EL JEFECITO DEL BRINDE',
+        clue: 'Es la botella que manda en esta caja. La única reunión obligatoria de hoy, po.',
+        why: 'Su esencia oficial dice: “esa amiga loca, tremenda e intensa que piensa que pasar tiempo con la gente que quieres da vida extra”. Imposible no pensar en nuestra Pickle Girl, cachái. Hoy se cierra el Excel y el Q4 al toque, se activa el OOO y se abre el after-office oficial.',
+        pairing: 'La base de todo: vaso ancho con harto hielo, un twist de piel de naranja y cero call de las 18:00. Sírvelo bien frío antes de destapar el primer encurtido.',
+        how: 'Destapa, sirve, brinda por el equipo de una persona que eres y prepárate para la cata.',
+        svg: `
+          <svg viewBox="0 0 120 96" class="w-28 h-24 mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="44" y="10" width="16" height="16" rx="2" fill="#1F1216"/>
+            <path d="M44 26 H60 L66 42 V82 C66 85 63 87 60 87 H44 C41 87 38 85 38 82 V42 L44 26 Z" fill="#D81B60" stroke="#1F1216" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="38" y="48" width="28" height="26" fill="#FFFFFF" stroke="#1F1216" stroke-width="2.5"/>
+            <text x="52" y="64" text-anchor="middle" fill="#1F1216" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="8">AGUSTINA</text>
+            <path d="M74 52 H104 L99 84 C98.5 86 96.5 87 94 87 H84 C81.5 87 79.5 86 79 84 L74 52 Z" fill="#FFFFFF" stroke="#1F1216" stroke-width="2.5"/>
+            <path d="M76 62 H102 L98.5 83.5 H79.5 L76 62 Z" fill="#D81B60"/>
+            <rect x="81" y="64" width="9" height="9" rx="2" transform="rotate(14 81 64)" fill="#FFD6E0" stroke="#1F1216" stroke-width="1.8"/>
+            <path d="M90 52 A10 10 0 0 1 106 47" fill="#FF9F80" stroke="#1F1216" stroke-width="2"/>
+          </svg>`
+      },
+      {
+        id: 2,
+        stepLabel: '02/07',
+        shortTitle: 'Aceitunas Hazas',
+        title: 'Aceitunas Hazas Gordal rellenas de anchoa del Cantábrico',
+        moment: 'Salinidad de la buena',
+        sticker: 'POST-WOD APPROVED',
+        clue: 'Redondas, verdes y con relleno real del Cantábrico (nada de pasta rara, bacán de verdad).',
+        why: 'Aceituna gordal carnosa rellena de anchoa del Cantábrico sobada a mano. Para una verdadera Pickle Girl, esto es literalmente el equivalente a los electrolitos gourmet después de un WOD asesino. Puro músculo salino en versión barra.',
+        pairing: 'El contraste salino perfecto para el primer sorbo de Vermut Agustina: el dulzor botánico del vermut limpia la potencia de la anchoa y te deja pidiendo otra al toque.',
+        how: 'Escúrrelas bien, sírvelas en tu bowl favorito y acompáñalas siempre con el primer sorbo helado.',
+        svg: `
+          <svg viewBox="0 0 120 96" class="w-28 h-24 mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="42" cy="52" rx="20" ry="16" transform="rotate(-12 42 52)" fill="#6B7D3B" stroke="#1F1216" stroke-width="3"/>
+            <ellipse cx="52" cy="50" rx="6" ry="8" transform="rotate(-12 52 50)" fill="#FF9F80" stroke="#1F1216" stroke-width="2.5"/>
+            <ellipse cx="76" cy="40" rx="18" ry="14" transform="rotate(14 76 40)" fill="#6B7D3B" stroke="#1F1216" stroke-width="3"/>
+            <ellipse cx="67" cy="42" rx="5.5" ry="7" transform="rotate(14 67 42)" fill="#D81B60" stroke="#1F1216" stroke-width="2.2"/>
+            <path d="M18 70 H102 L94 82 C92 84 89 85 86 85 H34 C31 85 28 84 26 82 L18 70 Z" fill="#FFFFFF" stroke="#1F1216" stroke-width="2.5"/>
+          </svg>`
+      },
+      {
+        id: 3,
+        stepLabel: '03/07',
+        shortTitle: 'Gildas Hazas',
+        title: 'Gildas Hazas',
+        moment: 'Carácter y power',
+        sticker: 'PR EN GILDAS',
+        clue: 'Vienen en palillo, son verdes, saladas y pican lo justo para despertarte.',
+        why: 'Piparra, aceituna manzanilla y anchoa del Cantábrico: el Olimpo de toda Pickle Girl. Tienen la misma potencia que clavar un PR en halterofilia o un buen carrete improvisado: directas, intensas y sin rodeos. Un clásico piola pero con todo el power.',
+        pairing: 'El toque picante y ácido de la piparra despierta los matices herbáceos del Vermut Agustina. Si quieres nivel experto: dale primero a la gilda y enseguida al sorbo.',
+        how: 'Se come de un solo bocado, sin pensarlo demasiado. Cuidado que vician rápido.',
+        svg: `
+          <svg viewBox="0 0 120 96" class="w-28 h-24 mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="20" y1="82" x2="100" y2="14" stroke="#1F1216" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="38" cy="66" rx="13" ry="10" transform="rotate(-38 38 66)" fill="#6B7D3B" stroke="#1F1216" stroke-width="2.5"/>
+            <path d="M50 48 C60 40, 70 52, 60 60 C50 68, 40 56, 50 48 Z" fill="#D81B60" stroke="#1F1216" stroke-width="2.5"/>
+            <path d="M62 36 C74 26, 86 30, 88 22 C80 28, 70 32, 62 36 Z" fill="#FF9F80" stroke="#1F1216" stroke-width="2.5" stroke-linejoin="round"/>
+            <ellipse cx="82" cy="29" rx="11" ry="8.5" transform="rotate(-38 82 29)" fill="#6B7D3B" stroke="#1F1216" stroke-width="2.5"/>
+            <path d="M26 24 L28 30 L34 32 L28 34 L26 40 L24 34 L18 32 L24 30 Z" fill="#FF9F80" stroke="#1F1216" stroke-width="1.5"/>
+          </svg>`
+      },
+      {
+        id: 4,
+        stepLabel: '04/07',
+        shortTitle: 'Mejillones Lafuente',
+        title: 'Mejillones en Escabeche Rosa Lafuente',
+        moment: 'Directo de la ría',
+        sticker: 'PROTEÍNA DE MAR',
+        clue: 'Una lata clásica de verdad, peso pesado en sabor y proteína pura tras un 10K.',
+        why: 'Mejillón fresco de las rías en escabeche natural de la casa Rosa Lafuente. Si el running, las pesas y el fanatismo por el vinagre pidieran un snack de Navidad, sería exactamente esta lata. Sabor a costa de la buena, nivel Pickle Girl.',
+        pairing: 'Su escabeche suave y aromático equilibra de maravilla los botánicos del Agustina. Dato clave: no botes ni una gota del caldito; con un buen trozo de pan es gloria pura.',
+        how: 'Ábrela al centro de la mesa, ten servilleta y pan crujiente a mano.',
+        svg: `
+          <svg viewBox="0 0 120 96" class="w-28 h-24 mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 36 C22 22, 54 16, 84 28 L78 38 L22 36 Z" fill="#FFD6E0" stroke="#1F1216" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="86" cy="24" r="6" fill="#FF9F80" stroke="#1F1216" stroke-width="2.5"/>
+            <rect x="20" y="38" width="80" height="42" rx="10" fill="#FF9F80" stroke="#1F1216" stroke-width="3"/>
+            <rect x="27" y="46" width="66" height="26" rx="5" fill="#FFFFFF" stroke="#1F1216" stroke-width="2.5"/>
+            <ellipse cx="48" cy="59" rx="12" ry="7" transform="rotate(-10 48 59)" fill="#D81B60" stroke="#1F1216" stroke-width="2"/>
+            <ellipse cx="72" cy="59" rx="12" ry="7" transform="rotate(10 72 59)" fill="#1F1216" stroke="#1F1216" stroke-width="2"/>
+            <ellipse cx="72" cy="59" rx="7" ry="4" transform="rotate(10 72 59)" fill="#FF9F80"/>
+          </svg>`
+      },
+      {
+        id: 5,
+        stepLabel: '05/07',
+        shortTitle: 'Blossom Hornkäse',
+        title: 'Queso Blossom Hornkäse (Formaje)',
+        moment: 'Nivel gerencia',
+        sticker: 'ALTA DIRECCIÓN',
+        clue: 'El producto más aesthetic de la caja: leche cruda, Alpes y un traje de flores.',
+        why: 'Leche cruda madurada 8 meses en los Alpes y cubierta de flores secas. El toque elegante y aesthetic que toda corporate girl aprueba. Si una reunión de directorio tuviera buen gusto, serviría esto.',
+        pairing: 'Las notas florales y lácticas del queso elevan el Vermut Agustina a categoría de dirección general. Déjalo 20 minutos fuera del refri antes de cortarlo para que suelte todo su aroma.',
+        how: 'Córtalo en cuñas finas y disfruta primero las flores del borde con el vermut.',
+        svg: `
+          <svg viewBox="0 0 120 96" class="w-28 h-24 mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 66 L64 24 L98 46 V74 L22 74 Z" fill="#FFD6E0" stroke="#1F1216" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M22 66 L98 46 L98 74 L22 74 Z" fill="#FFFFFF" stroke="#1F1216" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="54" cy="36" r="4" fill="#D81B60" stroke="#1F1216" stroke-width="1.5"/>
+            <circle cx="68" cy="31" r="3.5" fill="#FF9F80" stroke="#1F1216" stroke-width="1.5"/>
+            <circle cx="80" cy="39" r="4" fill="#6B7D3B" stroke="#1F1216" stroke-width="1.5"/>
+            <circle cx="42" cy="48" r="3.5" fill="#FF9F80" stroke="#1F1216" stroke-width="1.5"/>
+            <circle cx="54" cy="64" r="4" fill="#FFD6E0" stroke="#1F1216" stroke-width="1.8"/>
+            <circle cx="76" cy="62" r="3" fill="#FFD6E0" stroke="#1F1216" stroke-width="1.8"/>
+          </svg>`
+      },
+      {
+        id: 6,
+        stepLabel: '06/07',
+        shortTitle: 'Le Vieux-Bourg',
+        title: 'Mantequilla Le Vieux-Bourg Demi-Sel',
+        moment: 'La once oficial',
+        sticker: 'EL VERDADERO OBJETIVO',
+        clue: 'Artesanal, francesa de baratte y con toque salado. Para la once y directo a mimir.',
+        why: 'Mantequilla artesanal francesa de baratte con su toque justo de sal marina. El broche salado para armar una once de lujo en pijama, desconectar del trabajo y encaminarse directo a mimir.',
+        pairing: 'Sobre pan tostado calentito, la base cremosa y salada ideal para rematar con una anchoa (o sola, tal cual) junto al penúltimo trago de Agustina.',
+        how: 'Tuesta un buen pan, unta generoso sin culpa y disfruta el silencio.',
+        svg: `
+          <svg viewBox="0 0 120 96" class="w-28 h-24 mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="26" y="34" width="68" height="44" rx="12" fill="#FF9F80" stroke="#1F1216" stroke-width="3"/>
+            <rect x="33" y="41" width="54" height="30" rx="8" fill="#FFD6E0" stroke="#1F1216" stroke-width="2"/>
+            <rect x="46" y="24" width="28" height="18" rx="4" transform="rotate(-6 46 24)" fill="#FFFFFF" stroke="#1F1216" stroke-width="2.5"/>
+            <text x="84" y="26" fill="#D81B60" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="14">zZ</text>
+            <text x="96" y="18" fill="#1F1216" font-family="Space Mono, monospace" font-weight="700" font-size="9">z</text>
+          </svg>`
+      },
+      {
+        id: 7,
+        stepLabel: '07/07',
+        shortTitle: 'Ferrero Rocher x3',
+        title: 'Pack de 3 Ferrero Rocher',
+        moment: 'El plot twist dulce',
+        sticker: 'CIERRE DULCE',
+        clue: 'Vienen 3 bolitas doradas. Pequeñas, crujientes y el permiso oficial para irse a mimir.',
+        why: 'Porque después de tanto encurtido, mar y vermut, toda gran barra necesita su cierre dulce. Uno por la corporate girl, uno por la campeona de CrossFit y uno para la Pickle Girl lista para mimir.',
+        pairing: 'El último sorbo bien frío de Vermut Agustina: el contraste entre el dulzor de la avellana tostada, el chocolate y el toque cítrico-amargo del vermut es brutal.',
+        how: 'Sin prisa, con la playlist sonando bajito y la manta ya lista encima.',
+        svg: `
+          <svg viewBox="0 0 120 96" class="w-28 h-24 mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="64" width="92" height="18" rx="6" fill="#1F1216"/>
+            <rect x="16" y="60" width="88" height="16" rx="5" fill="#D81B60" stroke="#1F1216" stroke-width="2.5"/>
+            <circle cx="34" cy="48" r="15" fill="#FF9F80" stroke="#1F1216" stroke-width="2.8"/>
+            <circle cx="60" cy="42" r="16" fill="#FFD6E0" stroke="#1F1216" stroke-width="2.8"/>
+            <circle cx="86" cy="48" r="15" fill="#FF9F80" stroke="#1F1216" stroke-width="2.8"/>
+            <rect x="26" y="39" width="16" height="8" rx="2" fill="#FFFFFF" stroke="#1F1216" stroke-width="1.5"/>
+            <rect x="52" y="32" width="16" height="8" rx="2" fill="#FFFFFF" stroke="#1F1216" stroke-width="1.5"/>
+            <rect x="78" y="39" width="16" height="8" rx="2" fill="#FFFFFF" stroke="#1F1216" stroke-width="1.5"/>
+            <path d="M60 12 L62 17 L67 19 L62 21 L60 26 L58 21 L53 19 L58 17 Z" fill="#FFFFFF" stroke="#1F1216" stroke-width="1.5"/>
+          </svg>`
+      }
+    ];
+
+    /**
+     * 3 combos ganadores para el Mapa de Maridaje
+     */
+    const COMBOS = [
+      {
+        name: 'El Combo PR',
+        badge: 'PICKLE GIRL APPROVED',
+        color: 'bg-peach',
+        formula: 'Vermut Agustina + Gildas Hazas + Aceitunas Gordal',
+        desc: 'La santísima trinidad de toda Pickle Girl. Salinidad real del Cantábrico, toque picante y el vermut bien helado para celebrar cualquier Personal Record (o sobrevivir al Q4).'
+      },
+      {
+        name: 'La Once Gourmet',
+        badge: 'TOQUE CHILENO',
+        color: 'bg-bubblegum',
+        formula: 'Queso Blossom Hornkäse + Mejillones Lafuente + pan crujiente',
+        desc: 'El equilibrio entre las flores alpinas y el escabeche de la ría. Una once subida de nivel, bacán y pensada para la Pickle Girl más exigente sin encender la cocina.'
+      },
+      {
+        name: 'El Ritual Pre-Mimir',
+        badge: 'OOO ACTIVADO',
+        color: 'bg-olive text-creamWhite',
+        formula: 'Mantequilla Demi-Sel + Ferrero Rocher x3 + último sorbo de Agustina',
+        desc: 'Ya en pijama, móvil en silencio y correo cerrado. Cremoso, salado, dulce y reconfortante: el pase directo y oficial para que nuestra Pickle Girl se vaya a mimir como se debe.'
+      }
+    ];
+
+    /**
+     * Playlist oficial · Ritual de la Pickle Girl
+     */
+    const PLAYLIST = [
+      { track: '01', title: 'Catira', artist: 'Yorghaki' },
+      { track: '02', title: 'Carita Linda', artist: 'Alleh' },
+      { track: '03', title: 'Tal Vez Mañana', artist: 'Lagos' },
+      { track: '04', title: 'Crayola', artist: 'Danny Ocean' },
+      { track: '05', title: 'Dtb mi amor', artist: 'Laureano Sanchez' },
+      { track: '06', title: 'Merengue brujeria', artist: 'Simon Grossman' },
+      { track: '07', title: 'Tu', artist: 'Orcheste Discoteque' }
+    ];
+
+    /**
+     * Estado global de la app
+     */
+    const state = {
+      screen: 'welcome', // 'welcome' | 'ritual' | 'shelf' | 'shelf-detail' | 'pairing' | 'closing'
+      currentIndex: 0,
+      revealed: new Set(),
+      selectedTrackIndex: 0,
+      outfitModalAutoShown: false
+    };
+
+    const appContent = document.getElementById('app-content');
+    const topHeader = document.getElementById('top-header');
+    const comandaFooter = document.getElementById('comanda-footer');
+    const comandaStatus = document.getElementById('comanda-status');
+    const comandaSteps = document.getElementById('comanda-steps');
+    const toggleRitual = document.getElementById('toggle-ritual');
+    const toggleShelf = document.getElementById('toggle-shelf');
+    const togglePairing = document.getElementById('toggle-pairing');
+    const outfitModal = document.getElementById('outfitModal');
+
+    let outfitTimer = null;
+
+    function openOutfitModal() {
+      outfitModal.classList.remove('hidden');
+    }
+
+    function closeOutfitModal() {
+      outfitModal.classList.add('hidden');
+    }
+
+    function handleModalBackdrop(event) {
+      if (event.target === outfitModal) {
+        closeOutfitModal();
+      }
+    }
+
+    function scheduleOutfitModalIfNeeded() {
+      if (outfitTimer) clearTimeout(outfitTimer);
+      if (state.screen === 'closing' && !state.outfitModalAutoShown) {
+        state.outfitModalAutoShown = true;
+        outfitTimer = setTimeout(() => {
+          if (state.screen === 'closing') {
+            openOutfitModal();
+          }
+        }, 1000);
+      }
+    }
+
+    function goHome() { state.screen = 'welcome'; render(); }
+    function startRitual() { state.screen = 'ritual'; state.currentIndex = 0; render(); }
+    function openShelf() { state.screen = 'shelf'; render(); }
+    function openPairing() { state.screen = 'pairing'; render(); }
+    function openClosing() {
+      state.screen = 'closing';
+      render();
+      scheduleOutfitModalIfNeeded();
+    }
+
+    function selectTrack(index) {
+      state.selectedTrackIndex = index;
+      render();
+    }
+
+    function switchMode(mode) {
+      state.screen = mode;
+      render();
+    }
+
+    function jumpToStep(index) {
+      state.currentIndex = index;
+      state.screen = 'ritual';
+      render();
+    }
+
+    function revealProduct(id) {
+      state.revealed.add(id);
+      render();
+    }
+
+    function openShelfProduct(index) {
+      state.currentIndex = index;
+      state.revealed.add(PRODUCTS[index].id);
+      state.screen = 'shelf-detail';
+      render();
+    }
+
+    function nextChapter() {
+      if (state.currentIndex < PRODUCTS.length - 1) {
+        state.currentIndex++;
+        render();
+      } else {
+        openClosing();
+      }
+    }
+
+    function prevChapter() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        render();
+      } else {
+        goHome();
+      }
+    }
+
+    function restartJourney() {
+      state.revealed.clear();
+      state.currentIndex = 0;
+      state.outfitModalAutoShown = false;
+      closeOutfitModal();
+      state.screen = 'welcome';
+      render();
+    }
+
+    function updateChrome() {
+      const isWelcome = state.screen === 'welcome';
+      const isRitual = state.screen === 'ritual';
+      const isShelfLike = state.screen === 'shelf' || state.screen === 'shelf-detail';
+      const isPairing = state.screen === 'pairing';
+
+      topHeader.classList.toggle('hidden', isWelcome);
+      comandaFooter.classList.toggle('hidden', !isRitual);
+
+      const activeBtn = 'px-2.5 py-1 rounded-full font-mono text-[10px] font-bold uppercase tracking-tight transition-all bg-ink text-creamWhite';
+      const idleBtn = 'px-2.5 py-1 rounded-full font-mono text-[10px] font-bold uppercase tracking-tight transition-all text-ink hover:bg-bubblegum';
+
+      toggleRitual.className = isRitual ? activeBtn : idleBtn;
+      toggleShelf.className = isShelfLike ? activeBtn : idleBtn;
+      togglePairing.className = isPairing ? activeBtn : idleBtn;
+
+      if (isRitual) {
+        comandaStatus.textContent = `PASO 0${state.currentIndex + 1}/0${PRODUCTS.length}`;
+        comandaSteps.innerHTML = PRODUCTS.map((p, idx) => {
+          const isCurrent = idx === state.currentIndex;
+          const isDone = state.revealed.has(p.id);
+          let cls = 'bg-creamWhite text-ink';
+          let label = idx + 1;
+
+          if (isDone) {
+            cls = 'bg-olive text-creamWhite';
+            label = '✓';
+          } else if (isCurrent) {
+            cls = 'bg-bougainvillea text-creamWhite';
+          }
+
+          return `
+            <button
+              onclick="jumpToStep(${idx})"
+              aria-label="Ir al paso ${idx + 1}"
+              class="w-7 h-7 rounded-full border-[2px] border-ink font-mono text-[10.5px] font-bold flex items-center justify-center transition-transform ${isCurrent ? 'scale-110 shadow-[2px_2px_0_#1F1216]' : ''} ${cls}"
+            >
+              ${label}
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderProductCard(product, isShelfDetail = false) {
+      return `
+        <div class="animate-pop space-y-4 pb-4">
+          ${
+            isShelfDetail
+              ? `
+            <button
+              onclick="openShelf()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-creamWhite border-[2px] border-ink font-mono text-[10px] font-bold shadow-[2px_2px_0_#1F1216] hover:bg-peach transition-colors"
+            >
+              ← VOLVER A LA ESTANTERÍA
+            </button>
+          `
+              : ''
+          }
+
+          <div class="pop-card rounded-[1.75rem] p-5 relative">
+            <div class="flex justify-between items-start gap-2 mb-2">
+              <span class="sticker-left inline-block px-2.5 py-1 rounded-md bg-bubblegum border-[2px] border-ink font-mono text-[10px] font-bold uppercase shadow-[2px_2px_0_#1F1216]">
+                PASO ${product.stepLabel}
+              </span>
+              <span class="sticker-right inline-block px-2.5 py-1 rounded-md bg-peach border-[2px] border-ink font-mono text-[10px] font-bold uppercase shadow-[2px_2px_0_#1F1216] text-right">
+                ${product.sticker}
+              </span>
+            </div>
+
+            <div class="py-1">${product.svg}</div>
+
+            <div class="text-center mt-1">
+              <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-bougainvillea mb-1">
+                ${product.moment}
+              </p>
+              <h2 class="font-display text-[23px] leading-[1.1] font-extrabold text-ink">
+                ${product.title}
+              </h2>
+            </div>
+
+            <div class="mt-4 pt-3.5 border-t-[2px] border-dashed border-ink/30">
+              <p class="font-mono text-[10px] font-bold uppercase text-ink/60 mb-1">
+                POR QUÉ ESTÁ EN TU CAJA
+              </p>
+              <p class="text-[14px] leading-relaxed text-ink font-medium">
+                ${product.why}
+              </p>
+            </div>
+
+            <div class="mt-4 bg-bubblegum/70 border-[2px] border-ink rounded-2xl p-3.5 shadow-[2px_2px_0_#1F1216]">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <p class="font-mono text-[10px] font-bold uppercase text-bougainvillea">
+                  🍷 MARIDAJE CON VERMUT AGUSTINA
+                </p>
+                <button
+                  onclick="openPairing()"
+                  class="font-mono text-[9px] font-bold uppercase underline text-ink hover:text-bougainvillea"
+                >
+                  Ver mapa
+                </button>
+              </div>
+              <p class="text-[13px] leading-snug text-ink/95">
+                ${product.pairing}
+              </p>
+            </div>
+
+            <div class="mt-3 bg-softBlush border-[2px] border-ink/20 rounded-xl px-3.5 py-2.5">
+              <p class="font-mono text-[9.5px] font-bold uppercase text-ink/60 mb-0.5">
+                TIP DE BARRA
+              </p>
+              <p class="text-[12.5px] leading-snug text-ink/85">
+                ${product.how}
+              </p>
+            </div>
+          </div>
+
+          ${
+            !isShelfDetail
+              ? `
+            <div class="flex items-center gap-3">
+              <button
+                onclick="prevChapter()"
+                class="pop-btn py-3.5 px-4 rounded-2xl bg-creamWhite text-ink font-mono text-xs font-bold uppercase"
+              >
+                ←
+              </button>
+              <button
+                onclick="nextChapter()"
+                class="pop-btn flex-1 py-3.5 px-5 rounded-2xl bg-bougainvillea text-creamWhite font-display text-[15px] font-extrabold uppercase tracking-wide flex items-center justify-center gap-2"
+              >
+                ${state.currentIndex === PRODUCTS.length - 1 ? 'Ver brindis final' : 'Siguiente producto'}
+                <span>→</span>
+              </button>
+            </div>
+          `
+              : ''
+          }
+        </div>
+      `;
+    }
+
+    function render() {
+      updateChrome();
+
+      if (state.screen === 'welcome') {
+        appContent.innerHTML = `
+          <div class="flex-1 flex flex-col justify-between py-4 animate-pop">
+            <div class="text-center pt-3 relative">
+              <div class="pop-card-sm inline-block bg-bougainvillea text-creamWhite px-5 py-3 rounded-2xl mb-2">
+                <h1 class="font-display text-[28px] leading-none font-extrabold tracking-tight uppercase">
+                  LA PICÁ BOX
+                </h1>
+              </div>
+              <div class="sticker-left inline-block bg-peach border-[2.5px] border-ink px-3.5 py-1 rounded-full shadow-[2px_2px_0_#1F1216] -mt-1">
+                <p class="font-mono text-[10.5px] font-bold uppercase tracking-wider text-ink">
+                  Caja de Navidad · Edición 2026
+                </p>
+              </div>
+            </div>
+
+            <div class="pop-card rounded-[2rem] p-6 my-auto text-center relative">
+              <span class="sticker-right absolute -top-3.5 right-4 bg-olive text-creamWhite border-[2px] border-ink px-2.5 py-1 rounded-md font-mono text-[10px] font-bold shadow-[2px_2px_0_#1F1216]">
+                EDICIÓN PICKLE GIRL
+              </span>
+
+              <div class="my-1">${PRODUCTS[0].svg}</div>
+
+              <h2 class="font-display text-[22px] leading-tight font-extrabold text-ink mt-2 mb-2.5">
+                Para la Pickle Girl más bacán (y la mejor en mimir)
+              </h2>
+              <p class="text-[14px] leading-relaxed text-ink/85">
+                7 productos, vermut del bueno, encurtidos de verdad, cierre dulce, maridajes hechos a medida y cero reuniones pendientes. Ábrela despacio, po.
+              </p>
+            </div>
+
+            <div class="space-y-2.5 pt-4">
+              <button
+                onclick="startRitual()"
+                class="pop-btn w-full py-4 px-6 rounded-2xl bg-bougainvillea text-creamWhite font-display text-[16px] font-extrabold uppercase tracking-wide flex items-center justify-center gap-2"
+              >
+                Abrir la comanda →
+              </button>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button
+                  onclick="openShelf()"
+                  class="pop-btn py-3 px-3 rounded-2xl bg-creamWhite text-ink font-mono text-[11px] font-bold uppercase"
+                >
+                  Estantería
+                </button>
+                <button
+                  onclick="openPairing()"
+                  class="pop-btn py-3 px-3 rounded-2xl bg-peach text-ink font-mono text-[11px] font-bold uppercase"
+                >
+                  Maridaje
+                </button>
+              </div>
+              <button
+                onclick="openClosing()"
+                class="pop-btn w-full py-2.5 px-4 rounded-2xl bg-olive text-creamWhite font-mono text-[10.5px] font-bold uppercase tracking-wider"
+              >
+                ♫ Ir directo al cierre & Playlist
+              </button>
+              <p class="text-center font-mono text-[10px] text-ink/70 pt-1 uppercase">
+                7 capítulos · Con mapa de cata y sorpresa final
+              </p>
+            </div>
+          </div>
+        `;
+      } else if (state.screen === 'ritual') {
+        const product = PRODUCTS[state.currentIndex];
+        const isRevealed = state.revealed.has(product.id);
+
+        if (!isRevealed) {
+          appContent.innerHTML = `
+            <div class="flex-1 flex flex-col justify-center py-4 animate-pop">
+              <div class="pop-card rounded-[2rem] p-6 text-center relative">
+                <span class="sticker-left inline-block bg-peach border-[2px] border-ink px-3 py-1 rounded-md font-mono text-[10px] font-bold uppercase shadow-[2px_2px_0_#1F1216] mb-4">
+                  PASO ${product.stepLabel} · PISTA SECRETA
+                </span>
+
+                <div class="w-20 h-20 mx-auto rounded-full bg-bubblegum border-[2.5px] border-dashed border-ink flex items-center justify-center font-display text-4xl font-extrabold text-bougainvillea mb-4">
+                  ?
+                </div>
+
+                <h2 class="font-display text-[24px] leading-tight font-extrabold text-ink mb-3">
+                  ${product.moment}
+                </h2>
+
+                <div class="bg-softBlush border-[2px] border-ink rounded-2xl p-4 mb-6">
+                  <p class="font-mono text-[10px] font-bold uppercase text-ink/60 mb-1.5">
+                    Busca esto en la caja:
+                  </p>
+                  <p class="font-mono text-[12px] leading-relaxed text-ink italic">
+                    “${product.clue}”
+                  </p>
+                </div>
+
+                <button
+                  onclick="revealProduct(${product.id})"
+                  class="pop-btn w-full py-4 px-5 rounded-2xl bg-bougainvillea text-creamWhite font-display text-[15px] font-extrabold uppercase tracking-wide"
+                >
+                  Ya lo tengo en mis manos, po
+                </button>
+              </div>
+            </div>
+          `;
+        } else {
+          appContent.innerHTML = renderProductCard(product, false);
+        }
+      } else if (state.screen === 'shelf') {
+        appContent.innerHTML = `
+          <div class="animate-pop space-y-4 pb-4">
+            <div class="pt-1">
+              <span class="sticker-left inline-block bg-peach border-[2px] border-ink px-2.5 py-0.5 rounded font-mono text-[10px] font-bold uppercase mb-2">
+                MENÚ COMPLETO
+              </span>
+              <h2 class="font-display text-[25px] leading-none font-extrabold text-ink">
+                Estantería de barra
+              </h2>
+              <p class="font-mono text-[10.5px] text-ink/75 mt-1.5">
+                Toca cualquier producto para ver su historia y maridaje con Agustina.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              ${PRODUCTS.map((p, idx) => {
+                const isOpened = state.revealed.has(p.id);
+                const isLastOdd = idx === PRODUCTS.length - 1;
+                return `
+                  <button
+                    onclick="openShelfProduct(${idx})"
+                    class="pop-card rounded-2xl p-3 text-left flex flex-col justify-between relative hover:-translate-y-0.5 transition-transform ${isLastOdd ? 'col-span-2 flex-row items-center gap-3' : ''}"
+                  >
+                    <div class="${isLastOdd ? 'shrink-0' : ''}">
+                      <div class="flex items-center justify-between mb-1">
+                        <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-bubblegum border border-ink">
+                          0${idx + 1}
+                        </span>
+                        ${
+                          isOpened && !isLastOdd
+                            ? `<span class="w-5 h-5 rounded-full bg-olive text-creamWhite border border-ink font-mono text-[10px] font-bold flex items-center justify-center">✓</span>`
+                            : ''
+                        }
+                      </div>
+                      <div class="py-1 scale-90 origin-center">${p.svg}</div>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <h3 class="font-display text-[14px] font-extrabold leading-tight text-ink">
+                        ${p.shortTitle}
+                      </h3>
+                      <p class="font-mono text-[9.5px] text-bougainvillea mt-0.5 truncate">
+                        ${p.sticker}
+                      </p>
+                      ${
+                        isLastOdd
+                          ? `<p class="text-[11.5px] text-ink/75 mt-1 leading-snug">El broche dulce para cerrar la tabla antes de mimir.</p>`
+                          : ''
+                      }
+                    </div>
+                    ${
+                      isOpened && isLastOdd
+                        ? `<span class="w-5 h-5 rounded-full bg-olive text-creamWhite border border-ink font-mono text-[10px] font-bold flex items-center justify-center shrink-0">✓</span>`
+                        : ''
+                    }
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else if (state.screen === 'shelf-detail') {
+        appContent.innerHTML = renderProductCard(PRODUCTS[state.currentIndex], true);
+      } else if (state.screen === 'pairing') {
+        appContent.innerHTML = `
+          <div class="animate-pop space-y-5 pb-6">
+            <div class="pt-1">
+              <span class="sticker-left inline-block bg-bougainvillea text-creamWhite border-[2px] border-ink px-2.5 py-0.5 rounded font-mono text-[10px] font-bold uppercase mb-2">
+                GUÍA DE CATA
+              </span>
+              <h2 class="font-display text-[24px] leading-[1.08] font-extrabold text-ink">
+                La Ruta Oficial de la Pickle Girl
+              </h2>
+              <p class="font-mono text-[10.5px] text-ink/75 mt-1.5">
+                Orden ideal de 7 paradas para armar la tabla y los 3 combos ganadores con Vermut Agustina.
+              </p>
+            </div>
+
+            <div class="pop-card rounded-2xl p-4">
+              <p class="font-mono text-[10px] font-bold uppercase text-bougainvillea mb-3">
+                ORDEN DE CATA (7 PARADAS)
+              </p>
+              <ol class="space-y-2.5">
+                ${PRODUCTS.map((p, idx) => `
+                  <li class="flex items-start gap-2.5 text-[13px]">
+                    <span class="w-6 h-6 rounded-full bg-bubblegum border-[2px] border-ink font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      ${idx + 1}
+                    </span>
+                    <div class="min-w-0">
+                      <span class="font-display font-extrabold text-ink">${p.shortTitle}</span>
+                      <span class="font-mono text-[9.5px] text-ink/60 block">${p.moment}</span>
+                    </div>
+                  </li>
+                `).join('')}
+              </ol>
+            </div>
+
+            <div class="space-y-3">
+              <p class="font-mono text-[10px] font-bold uppercase text-ink/70 px-1">
+                3 COMBOS GANADORES
+              </p>
+              ${COMBOS.map(combo => `
+                <div class="pop-card rounded-2xl p-4 relative">
+                  <span class="sticker-right inline-block px-2 py-0.5 rounded border-[1.5px] border-ink font-mono text-[9px] font-bold uppercase mb-2 ${combo.color}">
+                    ${combo.badge}
+                  </span>
+                  <h3 class="font-display text-[19px] font-extrabold text-ink leading-tight">
+                    ${combo.name}
+                  </h3>
+                  <p class="font-mono text-[10.5px] font-bold text-bougainvillea mt-1 mb-1.5">
+                    ${combo.formula}
+                  </p>
+                  <p class="text-[13px] leading-snug text-ink/90">
+                    ${combo.desc}
+                  </p>
+                </div>
+              `).join('')}
+            </div>
+
+            <button
+              onclick="openShelf()"
+              class="pop-btn w-full py-3.5 px-5 rounded-2xl bg-creamWhite text-ink font-mono text-xs font-bold uppercase"
+            >
+              Volver a la estantería
+            </button>
+          </div>
+        `;
+      } else if (state.screen === 'closing') {
+        const activeSong = PLAYLIST[state.selectedTrackIndex] || PLAYLIST[0];
+        const activeQuery = encodeURIComponent(`${activeSong.title} ${activeSong.artist}`);
+
+        appContent.innerHTML = `
+          <div class="animate-pop space-y-4 pb-6 pt-2">
+            <!-- Tarjeta de dedicatoria final -->
+            <div class="pop-card rounded-[2rem] p-6 w-full text-center relative">
+              <span class="sticker-right absolute -top-3.5 right-5 bg-olive text-creamWhite border-[2px] border-ink px-3 py-1 rounded-md font-mono text-[10px] font-bold uppercase shadow-[2px_2px_0_#1F1216]">
+                PICKLE GIRL VIP
+              </span>
+
+              <div class="my-1">${PRODUCTS[6].svg}</div>
+
+              <h2 class="font-display text-[28px] leading-none font-extrabold text-bougainvillea uppercase mt-2 mb-3">
+                ¡Feliz Navidad!
+              </h2>
+              <p class="text-[14px] leading-relaxed text-ink/90 mb-4">
+                Gracias por seguir siendo la Pickle Girl oficial de mi vida, la adulta chiquita más fuerte que conozco y una de las personas más especiales que tengo. Ahora disfruta tu tabla, brinda con Agustina, tu team de Girls y luego a mimir acurrucadita.
+              </p>
+
+              <div class="bg-softBlush border-[2px] border-dashed border-ink/40 rounded-2xl px-4 py-3 mb-4">
+                <p class="font-mono text-[11px] leading-relaxed italic text-bougainvillea font-bold">
+                  -Para la chinita que me quiso regalar la vida, la más consentida de todas.
+                </p>
+              </div>
+
+              <!-- Botón fijo para reabrir el pop-up sorpresa -->
+              <button
+                onclick="openOutfitModal()"
+                class="pop-btn w-full py-3.5 px-4 rounded-2xl bg-bougainvillea text-creamWhite font-display text-[15px] font-extrabold uppercase tracking-wide mb-2.5"
+              >
+                🎁 Ver sorpresa final
+              </button>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <button
+                  onclick="openPairing()"
+                  class="pop-btn py-3 px-3 rounded-2xl bg-peach text-ink font-display text-[13px] font-extrabold uppercase tracking-wide"
+                >
+                  Ver maridaje
+                </button>
+                <button
+                  onclick="restartJourney()"
+                  class="pop-btn py-3 px-3 rounded-2xl bg-creamWhite text-ink font-mono text-[10.5px] font-bold uppercase"
+                >
+                  Volver al inicio
+                </button>
+              </div>
+            </div>
+
+            <!-- Sección Final: Playlist Oficial -->
+            <div class="pop-card rounded-[1.75rem] p-5 relative">
+              <span class="sticker-left inline-block bg-peach border-[2px] border-ink px-2.5 py-0.5 rounded font-mono text-[9.5px] font-bold uppercase shadow-[2px_2px_0_#1F1216] mb-2">
+                SIDE A · 7 PISTAS
+              </span>
+              <h3 class="font-display text-[21px] leading-tight font-extrabold text-ink uppercase">
+                PLAYLIST OFICIAL · RITUAL DE LA PICKLE GIRL
+              </h3>
+              <p class="text-[13px] text-ink/80 mt-1 mb-4">
+                Dale play y deja que acompañe toda la tabla, el vermut y el pre-mimir.
+              </p>
+
+              <!-- Reproductor visual decorativo interactivo -->
+              <div class="bg-ink text-creamWhite border-[2.5px] border-ink rounded-2xl p-3.5 mb-4 shadow-[3px_3px_0_#D81B60]">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="font-mono text-[9.5px] uppercase tracking-wider text-peach font-bold">
+                    SONANDO AHORA · PISTA ${activeSong.track}
+                  </span>
+                  <div class="flex items-end gap-0.5 h-3.5" aria-hidden="true">
+                    <span class="w-1 bg-peach rounded-full h-2"></span>
+                    <span class="w-1 bg-bubblegum rounded-full h-3.5"></span>
+                    <span class="w-1 bg-olive rounded-full h-2.5"></span>
+                    <span class="w-1 bg-bougainvillea rounded-full h-3"></span>
+                  </div>
+                </div>
+                <p class="font-display text-[17px] font-extrabold leading-tight truncate">
+                  ${activeSong.title}
+                </p>
+                <p class="font-mono text-[10.5px] text-bubblegum/90 mb-3 truncate">
+                  ${activeSong.artist}
+                </p>
+                <div class="flex gap-2">
+                  <a
+                    href="https://open.spotify.com/search/${activeQuery}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex-1 py-1.5 px-2.5 rounded-xl bg-olive text-creamWhite border border-creamWhite/30 font-mono text-[10px] font-bold uppercase text-center hover:opacity-90 transition-opacity"
+                  >
+                    Escuchar en Spotify ↗
+                  </a>
+                  <a
+                    href="https://www.youtube.com/results?search_query=${activeQuery}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex-1 py-1.5 px-2.5 rounded-xl bg-bougainvillea text-creamWhite border border-creamWhite/30 font-mono text-[10px] font-bold uppercase text-center hover:opacity-90 transition-opacity"
+                  >
+                    YouTube ↗
+                  </a>
+                </div>
+              </div>
+
+              <!-- Lista interactiva de las 7 canciones -->
+              <ul class="space-y-2">
+                ${PLAYLIST.map((song, idx) => {
+                  const isActive = idx === state.selectedTrackIndex;
+                  const q = encodeURIComponent(`${song.title} ${song.artist}`);
+                  return `
+                    <li
+                      class="rounded-xl border-[2px] border-ink p-2.5 transition-colors ${isActive ? 'bg-bubblegum shadow-[2px_2px_0_#1F1216]' : 'bg-softBlush'}"
+                    >
+                      <div class="flex items-center justify-between gap-2">
+                        <button
+                          onclick="selectTrack(${idx})"
+                          class="flex items-center gap-2.5 text-left min-w-0 flex-1"
+                        >
+                          <span class="w-7 h-7 rounded-lg border-[1.5px] border-ink font-mono text-[10px] font-bold flex items-center justify-center shrink-0 ${isActive ? 'bg-bougainvillea text-creamWhite' : 'bg-creamWhite text-ink'}">
+                            ${song.track}
+                          </span>
+                          <div class="min-w-0">
+                            <p class="font-display text-[14px] font-extrabold leading-tight text-ink truncate">
+                              ${song.title}
+                            </p>
+                            <p class="font-mono text-[10px] text-ink/70 truncate">
+                              ${song.artist}
+                            </p>
+                          </div>
+                        </button>
+                        <div class="flex items-center gap-1 shrink-0">
+                          <a
+                            href="https://open.spotify.com/search/${q}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Escuchar ${song.title} en Spotify"
+                            class="px-2 py-1 rounded-lg bg-olive text-creamWhite border border-ink font-mono text-[9px] font-bold uppercase"
+                          >
+                            Spotify
+                          </a>
+                          <a
+                            href="https://www.youtube.com/results?search_query=${q}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Escuchar ${song.title} en YouTube"
+                            class="px-2 py-1 rounded-lg bg-creamWhite text-ink border border-ink font-mono text-[9px] font-bold uppercase"
+                          >
+                            YT
+                          </a>
+                        </div>
+                      </div>
+                    </li>
+                  `;
+                }).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+      }
+
+      appContent.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('DOMContentLoaded', render);
+  </script>
+</body>
+</html>

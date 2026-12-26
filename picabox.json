@@ -1,0 +1,8 @@
+{
+  "name": "La Picá Box · Pickle Girl",
+  "short_name": "La Picá Box",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFD6E0",
+  "theme_color": "#D81B60"
+}
